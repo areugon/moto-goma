@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Pruebas de niveles</title>
+<style>body{font:16px/1.5 monospace;padding:20px;background:#fff;color:#111}</style></head><body>
+<h1>Pruebas</h1>
+<p>El piloto experto busca una solución para cada nivel. El torpe juega 30 partidas (10 en difícil) y mide lo difícil que es. En difícil no se le exige terminar.<br>Hay que abrir esta página desde el servidor local (tools/servidor.ps1).</p>
+<pre id="out">Probando...</pre>
+<script src="physics.js"></script><script src="levels.js"></script>
+<script>
+const out = document.getElementById('out'), lines = {}, jobs = [{ kind: 'basics', name: 'Física' }];
+for (const hard of [false, true]) (hard ? HARD : LEVELS).forEach((l, level) => { for (const kind of ['torpe', 'solve']) for (const classic of [false, true]) jobs.push({ kind, hard, level, classic, name: `${hard ? 'DIFÍCIL ' : ''}${kind === 'solve' ? 'Experto' : 'Torpe'}, ${classic ? 'clásico' : 'suave'}, ${l.name}` }); });
+KIDS.forEach((l, level) => jobs.push({ kind: 'kids', level, name: 'Peques, ' + l.name }));
+for (const classic of [false, true]) jobs.push({ kind: 'flips', classic, name: `Mortales en Rampas, ${classic ? 'clásico' : 'suave'}` });
+// pruebas.html#Islas ejecuta solo las pruebas que contienen "Islas"
+const only = decodeURIComponent(location.hash.slice(1)); if (only) jobs.splice(0, jobs.length, ...jobs.filter(j => j.name.includes(only)));
+const order = jobs.map(j => j.name), t0 = performance.now();
+let pending = jobs.length;
+function run() {
+  const j = jobs.shift(); if (!j) return;
+  const w = new Worker('pruebas-piloto.js');
+  const done = text => {
+    lines[j.name] = text; w.terminate(); pending--;
+    out.textContent = order.filter(n => lines[n]).map(n => n + ': ' + lines[n]).join('\n') + (pending ? '' : `\nFin en ${((performance.now() - t0) / 1000).toFixed(0)} s`);
+    run();
+  };
+  w.onmessage = e => done('text' in e.data ? (e.data.ok ? 'OK, ' : 'FALLO, ') + e.data.text : JSON.stringify(e.data));
+  w.onerror = e => done('FALLO, ' + e.message);
+  w.postMessage(j);
+}
+// Deja un par de núcleos libres para no ahogar el ordenador
+for (let i = Math.max(1, Math.min(8, (navigator.hardwareConcurrency || 4) - 2)); i--;) run();
+</script></body></html>

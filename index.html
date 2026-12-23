@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Moto Goma</title>
+<meta name="claude:search" content="Juego de motos 2D con física de muelles. Se conduce una moto de trial con el teclado o botones táctiles, se recogen las manzanas de cada nivel y se toca la flor sin golpearse la cabeza. Gráficos retro pixelados con ladrillo, tierra y cielo. Ocho niveles fáciles con banderas de control. Se maneja con flechas y espacio, también con Makey Makey. Un modo difícil sin banderas puntúa mortales y caballitos. Un modo Peques conduce solo y usa un botón. Motocross, trials, estilo Elasto Mania.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+15&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="menu">
+<canvas id="view" aria-label="Pantalla de juego"></canvas>
+
+<div id="hud">
+  <div id="apples"><i></i><b id="left">0</b><span id="row"></span></div>
+  <canvas id="map" width="180" height="60" aria-hidden="true"></canvas>
+  <div id="clock">00:00,00</div>
+  <div id="tools">
+    <button id="b-menu" type="button">Pausa</button>
+    <button id="b-again" type="button">Reintentar</button>
+    <b id="points"></b>
+  </div>
+</div>
+<p id="tip" role="status"></p>
+
+<div id="pads" aria-hidden="true">
+  <div><button data-k="left" type="button">↺</button><button data-k="right" type="button">↻</button></div>
+  <button data-k="turn" type="button">Girar</button>
+  <div><button data-k="brake" type="button">Freno</button><button data-k="gas" type="button">Gas</button></div>
+</div>
+
+<section id="done" hidden>
+  <h2 id="d-title">Nivel superado</h2>
+  <p id="result"></p>
+  <div><button id="d-next" type="button">Siguiente nivel</button><button id="d-go" type="button">Seguir</button><button id="d-again" type="button">Empezar de nuevo</button><button id="d-menu" type="button">Menú</button></div>
+</section>
+
+<main id="menu">
+  <h1>Moto Goma</h1>
+  <div id="sheet">
+    <div id="levels"></div>
+    <div id="help">
+      <dl>
+        <div><dt>↑</dt><dd>Gas</dd></div>
+        <div><dt>↓</dt><dd>Freno</dd></div>
+        <div><dt>← →</dt><dd>Inclinarse</dd></div>
+        <div><dt>Espacio</dt><dd>Dar la vuelta, reintentar</dd></div>
+        <div><dt>Espacio 1 s</dt><dd>Pausa</dd></div>
+      </dl>
+      <p id="about">Los menús también van con las flechas y Espacio, así que basta con un teclado o un Makey Makey.</p>
+      <div id="opts">
+        <button id="o-hard" type="button"></button>
+        <button id="o-mode" type="button"></button>
+        <button id="o-sound" type="button"></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="physics.js"></script>
+<script src="levels.js"></script>
+<script src="draw.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
